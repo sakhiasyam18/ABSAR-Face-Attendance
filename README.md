@@ -1,328 +1,283 @@
-# 👁️ ABSAR (أَبْصَار) — Next-Gen AI Vision for Classroom Attendance
+# 📸 SnapAttend v3.2.6 — Sistem Presensi Wajah Cerdas Terpadu Berbasis AI
+### Universitas Negeri Malang (UM)
 
 <div align="center">
 
-![ABSAR Release](https://img.shields.io/badge/Release-ABSAR--Face--Attendance.apk-00C853?style=for-the-badge&logo=android&logoColor=white)
+![SnapAttend Release](https://img.shields.io/badge/Release-SnapAttend--v3.2.6.apk-00C853?style=for-the-badge&logo=android&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![InsightFace](https://img.shields.io/badge/InsightFace-ArcFace%20Buffalo__L-FF6F00?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Google ML Kit](https://img.shields.io/badge/Google%20ML%20Kit-Live%20Vision-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-WAL%20Mode-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![SQLite WAL](https://img.shields.io/badge/SQLite-WAL%20Mode-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 <p align="center">
-  <h3><b>"Satu Jepretan Kelas Tanpa Titip Absen"</b></h3>
-  <b>Solusi Mutakhir Presensi Kelas Cepat, Akurat, dan Berkeadilan Menggunakan Deep Learning Multi-Face Recognition, Live Sensor HUD (X, Y, Z), Auto-Capture Hands-Free, dan Gamifikasi Poin Disiplin Santri.</b>
+  <h3><b>"Satu Jepretan Kelas Cerdas, Presensi Akurat Tanpa Titip Absen"</b></h3>
+  <b>Solusi Mutakhir Presensi Perkuliahan Terpadu Berbasis Deep Learning Multi-Face Recognition, Live Sensor HUD (Pitch, Yaw, Roll), Auto-Capture Hands-Free, Gamifikasi Poin Disiplin Mahasiswa, dan Kemandirian Jaringan 100% Offline.</b>
 </p>
 
 </div>
 
 ---
 
-## 📌 Daftar Isi
-1. [Ringkasan Eksekutif & Filosofi Nama](#-ringkasan-eksekutif--filosofi-nama)
-2. [Fitur-Fitur Unggulan ABSAR](#-fitur-fitur-unggulan-absar)
-3. [Live Sensor HUD X, Y, Z & Auto-Capture](#-live-sensor-hud-x-y-z--auto-capture)
-4. [Live Multi-Face Classroom Detection](#-live-multi-face-classroom-detection)
-5. [Arsitektur Sistem & Alur Pengenalan Wajah](#-arsitektur-sistem--alur-pengenalan-wajah)
-6. [Galeri Demo & Tampilan Antarmuka](#-galeri-demo--tampilan-antarmuka)
-7. [Panduan Penggunaan (Ustadz & Santri)](#-panduan-penggunaan-ustadz--santri)
-8. [Panduan Instalasi & Menjalankan Sistem](#-panduan-instalasi--menjalankan-sistem)
-9. [Mode Konektivitas Jaringan (USB vs Wi-Fi LAN)](#-mode-konektivitas-jaringan-usb-vs-wi-fi-lan)
-10. [Dokumentasi Endpoint RESTful API Backend](#-dokumentasi-endpoint-restful-api-backend)
-11. [Struktur Repositori](#-struktur-repositori)
-12. [Lisensi & Tim Pengembang](#-lisensi--tim-pengembang)
+## 📌 Sekilas Keunggulan SnapAttend v3.2.6
+
+* 📸 **Presensi Kelas Cepat (1–2 Jepretan Foto)**: Dosen cukup memotret ruangan kelas satu kali. Seluruh mahasiswa di ruangan langsung teridentifikasi secara simultan.
+* ⚡ **Batch Multi-Face Deep Learning Engine**: InsightFace Buffalo_L mengekstrak 512-dimensi vektor *ArcFace* dengan toleransi tinggi terhadap pencahayaan, sudut pandang, dan aksesoris (kacamata/hijab).
+* 🎯 **Algoritma Hungarian Bipartite Matching**: Menjamin penugasan 1-to-1 optimal antara wajah di foto dan data roster kelas tanpa risiko mahasiswa ganda atau salah orang.
+* 🧭 **Live Sensor HUD X, Y, Z & Hands-Free Auto-Capture**: Bimbingan registrasi 5 pose wajah mandiri dengan visualisasi sensor kemiringan (*Pitch, Yaw, Roll*) dan pemotretan otomatis saat posisi terkunci `[PAS]`.
+* 🏆 **Gamifikasi Papan Peringkat (Leaderboard Disiplin)**: Mahasiswa mendapatkan reward kedisiplinan otomatis (+10 Poin Hadir / -10 Poin Alpa) yang terpantau pada leaderboard kelas.
+* 🛡️ **Zero Quota & Bebas Hambatan Jaringan**: Berjalan 100% lokal melalui kabel USB ADB Tunnel maupun jaringan Wi-Fi LAN kampus.
 
 ---
 
-## 💡 Ringkasan Eksekutif & Filosofi Nama
+## 🖼️ Tampilan Utama Antarmuka
 
-Presensi konvensional secara manual di ruang halaqah, ma'had, madrasah, maupun perkuliahan seringkali memakan waktu berharga ustadz/pengajar (10–15 menit per sesi) serta rentan terhadap manipulasi "titip absen". 
-
-**ABSAR** diangkat dari akar kata bahasa Arab ***Abshār* (أَبْصَار)** yang bermakna **"penglihatan mendalam / pandangan batin yang tajam"**, kemudian diintegrasikan dengan teknologi *Computer Vision* dan *Edge AI* mutakhir:
-* 📸 **Hanya Butuh 1–2 Kali Jepret Foto Kelas**: Ustadz cukup mengarahkan kamera ke ruang kelas/halaqah.
-* ⚡ **Batch Multi-Face AI Recognition**: Mesin deep learning *InsightFace Buffalo_L* mendeteksi puluhan wajah sekaligus dalam citra beresolusi tinggi, mengekstrak vektor *ArcFace* 512 dimensi, dan mencocokkannya ke database secara instan.
-* 🎯 **Algoritma Hungarian Bipartite Matching**: Menjamin tidak ada santri ganda yang terabsensi pada dua wajah berdekatan (optimal global assignment).
-* 🧭 **Live Sensor HUD X, Y, Z (Edge ML Kit)**: Memandu registrasi 5 pose wajah santri dengan visualisasi sudut kemiringan live, status akurasi *Dapat* vs *Target*, dan penjepretan otomatis (*Hands-Free Auto-Capture*).
-* 🟢 **Lingkaran Wajah Live Kelas (*Live Face Circles*)**: Kamera kelas ustadz dilengkapi pelacakan multi-wajah live stream dengan indikator visual dinamis dan penghitung wajah otomatis.
-* 🏆 **Sistem Poin Disiplin & Papan Peringkat**: Mengintegrasikan gamifikasi reward (+10 poin hadir, -10 poin jika alpa) yang terpantau pada Leaderboard kelas santri.
-* 🛡️ **Kemandirian Infrastruktur Offline (Zero Internet Dependency)**: Dapat berjalan 100% lokal melalui kabel USB Reverse Tunnel atau jaringan Wi-Fi LAN tanpa khawatir kuota maupun firewall lembaga.
+| 1. Dashboard Dosen | 2. Kamera Presensi AI Kelas | 3. Dashboard Mahasiswa |
+| :---: | :---: | :---: |
+| <img src="docs/images/snapattend/dosen_04_beranda_statistik.jpeg" width="220" alt="Dashboard Dosen"/> | <img src="docs/images/snapattend/dosen_13_kamera_presensi_ai.jpeg" width="220" alt="Kamera AI Dosen"/> | <img src="docs/images/snapattend/mahasiswa_01_dashboard.jpeg" width="220" alt="Dashboard Mahasiswa"/> |
+| *Ringkasan statistik kelas & jadwal harian.* | *Deteksi multi-wajah live stream kelas.* | *Laporan persentase kehadiran & status.* |
 
 ---
 
-## 🚀 Fitur-Fitur Unggulan ABSAR
+## 🔌 3 Jalur Penggunaan & Boot Sistem
 
-* 🔒 **Tampilan Bersih Siap Produksi (Production Ready)**: Antarmuka bersih tanpa kartu dummy atau bypass prototype. Seluruh autentikasi santri dan ustadz menggunakan hashing keamanan modern.
-* 🧭 **Live Sensor HUD (Sumbu X, Y, Z)**:
-  * **Sumbu X (Pitch)**: Evaluasi sudut menunduk / mendongak.
-  * **Sumbu Y (Yaw)**: Evaluasi sudut menengok kiri / kanan.
-  * **Sumbu Z (Roll & Jarak)**: Evaluasi kemiringan kepala dan jarak kedalaman wajah ke lensa kamera.
-  * **Status Real-time**: Menampilkan nilai terbaca (*Dapat*) berdampingan dengan nilai target (*Target*) beserta badge `[PAS]` atau `[SESUAIKAN]`.
-* ⚡ **Auto-Capture Hands-Free**: Saat ketiga sumbu X, Y, Z terpenuhi dan posisi wajah terkunci (`TERKUNCI`), sistem menjalankan countdown animasi ~0.8 detik dan menjepret foto otomatis tanpa harus menyentuh tombol. Shutter manual tetap tersedia kapan saja.
-* 🔄 **Dukungan Kamera Depan & Belakang**: Tombol flip kamera instan pada pendaftaran selfie santri maupun pemotretan kelas oleh ustadz.
-* 🟢 **Pelacakan Multi-Wajah Live Kelas (*Live Face Circles*)**: Kamera kelas ustadz secara langsung menampilkan lingkaran target neon emerald pada setiap santri yang terdeteksi di ruang kelas beserta chip penghitung live (`Live AI: X Wajah Terdeteksi`).
-* 📸 **Batch Multi-Face InsightFace Engine**: Mampu mengenali puluhan wajah santri sekaligus dalam satu kali foto ruangan kelas.
-* 🎯 **Algoritma Hungarian (Bipartite Graph Matching)**: Optimasi penugasan wajah global untuk akurasi pencocokan 1-to-1 yang adil tanpa duplikasi.
-* 🔄 **Merge-Max Multi-Capture (Hingga 5 Sudut Foto)**: Ustadz dapat mengambil foto dari berbagai sudut (depan, kiri, kanan, tengah). Sistem secara otomatis menggabungkan skor kemiripan tertinggi (*highest similarity score*) dari tiap santri.
-* 📶 **Konektivitas Fleksibel Ganda (USB & Wi-Fi)**:
-  * **Mode USB Reverse Tunnel**: 100% offline tanpa internet, tahan blokir firewall kampus/ma'had.
-  * **Mode Wi-Fi Direct LAN**: Komunikasi nirkabel penuh melalui jaringan lokal berkecepatan tinggi.
+Sistem SnapAttend menyediakan **3 opsi jalur fleksibel** untuk menjalankan (*booting*) server dan aplikasi di lingkungan perkuliahan:
+
+### 🟢 Jalur 1: Opsi 1-Klik Otomatis (.bat Script) — *Paling Mudah*
+Cocok untuk Dosen atau Pengguna Windows tanpa perlu membuka terminal atau mengetik perintah:
+1. **Jalankan Server Backend AI**: Dobel klik 👉 **`JALANKAN_SERVER.bat`** *(Server FastAPI otomatis mendeteksi IP Wi-Fi laptop & aktif di port 8000)*.
+2. **Pasang Aplikasi ke HP Android**:
+   * **Pasang Cepat APK Siap Pakai**: Dobel klik 👉 **`INSTALL_SNAPATTEND.bat`** *(APK `SnapAttend-v3.2.6.apk` langsung terpasang ke HP)*.
+   * **Kompilasi Ulang**: Dobel klik 👉 **`BUILD_SNAPATTEND.bat`** *(Build Flutter release & otomatis install)*.
+3. **Hubungkan Port USB**: Dobel klik 👉 **`HUBUNGKAN_USB.bat`** *(Membuka reverse tunnel ADB port 8000)*.
+4. **Buka Aplikasi**: Login menggunakan akun Dosen (`ashar@um.ac.id`) atau Mahasiswa (`asyam.um.ac.id`).
 
 ---
 
-## 🧭 Live Sensor HUD X, Y, Z & Auto-Capture
+### 💻 Jalur 2: Opsi Manual CLI / Terminal (CMD & PowerShell)
+Cocok bagi pengembang atau administrator yang ingin melihat log streaming server dan debugging aplikasi:
+```powershell
+# 1. Jalankan Backend Server (FastAPI + InsightFace)
+cd d:\ABSAR-Face-Attendance\backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
-Pada modul pendaftaran 5-pose santri (`capture_screen.dart`), pengguna dipandu oleh modul visual sensor cerdas:
+# 2. Buka Port Reverse ADB (di jendela terminal baru)
+adb reverse tcp:8000 tcp:8000
 
-```text
-┌────────────────────────────────────────────────────────┐
-│  ● LIVE SENSOR HUD (X, Y, Z)            [🔒 TERKUNCI]  │
-├────────────────────────────────────────────────────────┤
-│  ↕ X (Pitch)   Dapat: +2°    Target: ±15°      [ PAS ] │
-│  ↔ Y (Yaw)     Dapat: -1°    Target: ±15°      [ PAS ] │
-│  ⤢ Z (Roll/Jrk) Dapat: 0°|28% Target: Roll±18° [ PAS ] │
-├────────────────────────────────────────────────────────┤
-│  [=======================] 100%                        │
-│  Posisi Sempurna! Otomatis mengambil foto dalam 0.8s...│
-└────────────────────────────────────────────────────────┘
+# 3. Jalankan Aplikasi Mobile Flutter
+cd d:\ABSAR-Face-Attendance\mobile_snapattend
+flutter run -d <DEVICE_ID>
 ```
-
-1. **Sumbu X (Pitch)**: Mendeteksi sudut elevasi kepala (menunduk/mendongak).
-2. **Sumbu Y (Yaw)**: Mendeteksi sudut azimut kepala (menoleh kiri/kanan).
-3. **Sumbu Z (Roll & Distance)**: Mendeteksi kemiringan lateral dan rasio jarak kedalaman wajah terhadap bidang tangkap kamera.
-4. **Indikator Cincin Shutter**: Lingkaran luar tombol shutter berputar mengisi progres hijau saat posisi terkunci hingga capture tereksekusi otomatis.
+> Server aktif di `http://localhost:8000` | Dokumentasi Swagger UI: `http://localhost:8000/docs`
 
 ---
 
-## 👥 Live Multi-Face Classroom Detection
-
-Pada kamera presensi kelas ustadz (`attendance_camera_screen.dart`), sistem mengalirkan *Live Camera Stream* dengan pemrosesan frame berkecepatan tinggi via Google ML Kit:
-* Setiap wajah santri di kelas secara *real-time* diberi lingkaran target visual dinamis.
-* Chip info live menampilkan jumlah santri yang tertangkap di bidang pandang: `Live AI: N Wajah Terdeteksi`.
-* Ustadz dapat menekan tombol shutter saat komposisi kelas sudah optimal untuk dikirim ke backend InsightFace.
+### ⚡ Jalur 3: Opsi USB Reverse Tunnel / Portable Boot (100% Offline Tanpa Internet)
+Sangat ideal saat perkuliahan berlangsung di ruang kelas tanpa Wi-Fi, sinyal lemah, atau jaringan kampus menerapkan *AP Client Isolation*:
+1. **Hubungkan HP ke Laptop**: Sambungkan kabel data USB Type-C (pastikan *USB Debugging* aktif).
+2. **Aktifkan Jalur Data**: Dobel klik **`HUBUNGKAN_USB.bat`** (atau ketik `adb reverse tcp:8000 tcp:8000`).
+3. **Konfigurasi di Aplikasi HP**:
+   * Buka aplikasi SnapAttend &rarr; Klik ikon gerigi **Pengaturan Server (⚙️)** di pojok kanan atas.
+   * Pilih preset **"Koneksi USB / Localhost (http://127.0.0.1:8000)"** &rarr; Klik **Simpan & Tes Koneksi**.
+   * Muncul status hijau: `Koneksi Berhasil! Status: ok • Model: true`.
+4. **Keunggulan**: Latensi super rendah (< 5ms), transfer foto instan, dan 100% hemat kuota.
 
 ---
 
-## 🏗️ Arsitektur Sistem & Alur Pengenalan Wajah
+## 📂 Galeri Antarmuka Lengkap (Klik untuk Membuka)
 
-Sistem memadukan komputasi ringan di sisi perangkat bergerak (*Client-Side Edge AI*) dengan kecerdasan komputasi mendalam di sisi server (*Server-Side Deep Learning*):
+<details>
+<summary><b>🎓 Klik di Sini untuk Membuka Galeri Lengkap Role Mahasiswa (7 Layar Berurutan)</b></summary>
+<br>
+
+### A. Dashboard & Jadwal Kelas Mahasiswa
+| 1. Dashboard Utama | 2. Daftar Kelas Hari Ini | 3. Riwayat Kehadiran Terbaru |
+| :---: | :---: | :---: |
+| <img src="docs/images/snapattend/mahasiswa_01_dashboard.jpeg" width="220" alt="Dashboard Mahasiswa"/> | <img src="docs/images/snapattend/mahasiswa_02_kelas_hari_ini.jpeg" width="220" alt="Kelas Hari Ini"/> | <img src="docs/images/snapattend/mahasiswa_03_history_terbaru.jpeg" width="220" alt="Riwayat Terbaru"/> |
+| *Persentase kehadiran 85% (Donut Chart), chip status Hadir (11), Sakit (0), Izin (0), Alpa (2).* | *Jadwal kuliah aktif hari ini: Visual Game Komputer (VGK), ruang kelas & jam kuliah.* | *Riwayat sesi perkuliahan terbaru beserta status kehadiran mahasiswa.* |
+
+### B. Kalender Kehadiran, Profil & Bantuan
+| 4. Kalender Riwayat Interaktif | 5. Profil Mahasiswa & Biometrik | 6. Informasi Akun Akademik | 7. Bantuan & Tanya Jawab (FAQ) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/snapattend/mahasiswa_04_riwayat_kalender.jpeg" width="180" alt="Kalender Riwayat"/> | <img src="docs/images/snapattend/mahasiswa_05_profil.jpeg" width="180" alt="Profil Mahasiswa"/> | <img src="docs/images/snapattend/mahasiswa_06_detail_akun.jpeg" width="180" alt="Detail Akun"/> | <img src="docs/images/snapattend/mahasiswa_07_faq_bantuan.jpeg" width="180" alt="FAQ Bantuan"/> |
+| *Kalender bulanan interaktif dengan penanda kehadiran sesi per tanggal.* | *Status biometrik: Wajah Terdaftar InsightFace 512-D & tombol update wajah.* | *Rincian identitas resmi: Email kampus, NIM, Program Studi S1 Teknik Informatika.* | *Bottom sheet panduan jika wajah tidak terdeteksi atau cara perbarui foto.* |
+
+</details>
+
+<br>
+
+<details>
+<summary><b>👨‍🏫 Klik di Sini untuk Membuka Galeri Lengkap Role Dosen (23 Layar Berurutan)</b></summary>
+<br>
+
+### A. Login & Konfigurasi Jaringan Server
+| 1. Login SnapAttend | 2. Login Mode Wi-Fi | 3. Pengaturan Server & IP |
+| :---: | :---: | :---: |
+| <img src="docs/images/snapattend/dosen_01_login.jpeg" width="220" alt="Login Dosen"/> | <img src="docs/images/snapattend/dosen_02_login_wifi.jpeg" width="220" alt="Login Wi-Fi"/> | <img src="docs/images/snapattend/dosen_03_pengaturan_server.jpeg" width="220" alt="Pengaturan IP"/> |
+| *Autentikasi resmi akun Dosen dengan kredensial kampus UM.* | *Indikator status jaringan: Mode Wi-Fi Aktif di bilah header.* | *Uji koneksi backend real-time dengan preset Wi-Fi LAN dan USB Tunnel.* |
+
+### B. Dashboard Dosen & Manajemen Kelas
+| 4. Dashboard Dosen | 5. Jadwal Perkuliahan Hari Ini | 6. Manajemen Kelas & Roster | 7. Modal Tambah Kelas Baru |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/snapattend/dosen_04_beranda_statistik.jpeg" width="180" alt="Dashboard Dosen"/> | <img src="docs/images/snapattend/dosen_05_jadwal_hari_ini.jpeg" width="180" alt="Jadwal Hari Ini"/> | <img src="docs/images/snapattend/dosen_06_manajemen_kelas.jpeg" width="180" alt="Manajemen Kelas"/> | <img src="docs/images/snapattend/dosen_07_tambah_kelas.jpeg" width="180" alt="Tambah Kelas"/> |
+| *Statistik utama: 10 Kelas, 156 Mahasiswa, 96 Vektor Wajah Terdaftar.* | *Daftar mata kuliah harian dengan akses cepat tombol presensi.* | *Filter mata kuliah per hari, tombol kelola Roster, Poin, dan Presensi.* | *Form penambahan mata kuliah: Kode kelas (# TIF-101), Ruangan, dan Jam.* |
+
+### C. Alur Pembuatan Sesi Presensi Perkuliahan
+| 8. Form Sesi Baru | 9. Pilihan Dropdown Kelas | 10. Konfirmasi Sesi Siap | 11. Sesi & Roster Peserta | 12. Peringatan Cerdas Wajah |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/images/snapattend/dosen_08_mulai_presensi_form.jpeg" width="150" alt="Form Sesi Baru"/> | <img src="docs/images/snapattend/dosen_09_dropdown_pilih_kelas.jpeg" width="150" alt="Dropdown Kelas"/> | <img src="docs/images/snapattend/dosen_10_sesi_siap.jpeg" width="150" alt="Sesi Siap"/> | <img src="docs/images/snapattend/dosen_11_sesi_presensi_roster.jpeg" width="150" alt="Sesi Roster"/> | <img src="docs/images/snapattend/dosen_12_warning_wajah_belum_daftar.jpeg" width="150" alt="Warning Belum Daftar"/> |
+| *Penentuan pertemuan ke-, tanggal, dan waktu perkuliahan.* | *Pemilihan mata kuliah aktif yang diampu oleh Dosen.* | *Konfirmasi jumlah mahasiswa dan kesiapan data biometrik.* | *Daftar mahasiswa sesi presensi dengan status awal Belum Hadir.* | *Notifikasi peringatan jika ada mahasiswa yang belum merekam wajah.* |
+
+### D. Kamera Multi-Face AI & Hasil Pengenalan Wajah
+| 13. Kamera Presensi AI Kelas | 14. Hasil Presensi Final (Hadir AI) | 15. Verifikasi Kehadiran Roster |
+| :---: | :---: | :---: |
+| <img src="docs/images/snapattend/dosen_13_kamera_presensi_ai.jpeg" width="220" alt="Kamera AI"/> | <img src="docs/images/snapattend/dosen_14_hasil_presensi_selesai.jpeg" width="220" alt="Hasil Presensi Final"/> | <img src="docs/images/snapattend/dosen_15_hasil_presensi_scroll.jpeg" width="220" alt="Roster Hadir AI"/> |
+| *Viewfinder kamera dengan panduan grid dan deteksi multi-wajah.* | *Hasil komputasi AI: Badge hijau Hadir (AI) terverifikasi instan.* | *Pemeriksaan daftar mahasiswa yang telah hadir secara transparan.* |
+
+### E. Gamifikasi Papan Peringkat (Leaderboard Disiplin)
+| 16. Papan Peringkat (Peringkat 1–5 Medali) | 17. Papan Peringkat (Peringkat 6–13) |
+| :---: | :---: |
+| <img src="docs/images/snapattend/dosen_16_papan_peringkat_top.jpeg" width="250" alt="Leaderboard Top 5"/> | <img src="docs/images/snapattend/dosen_17_papan_peringkat_lanjutan.jpeg" width="250" alt="Leaderboard Lanjutan"/> |
+| *Peringkat teratas mahasiswa dengan trofi Emas, Perak, Perunggu (+10 Poin Hadir).* | *Tampilan skor kedisiplinan berkeadilan untuk seluruh anggota kelas.* |
+
+### F. Rekapitulasi Riwayat & Profil Dosen
+| 18. Riwayat Presensi Mingguan | 19. Rekap Persentase Kehadiran | 20. Arsip Sesi Perkuliahan | 21. Profil Dosen Pengampu | 22. Pengaturan Threshold AI | 23. Bantuan & Logout |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/images/snapattend/dosen_18_riwayat_presensi_mingguan.jpeg" width="125" alt="Riwayat Mingguan"/> | <img src="docs/images/snapattend/dosen_19_riwayat_presensi_tengah.jpeg" width="125" alt="Persentase Kehadiran"/> | <img src="docs/images/snapattend/dosen_20_riwayat_presensi_bawah.jpeg" width="125" alt="Arsip Sesi"/> | <img src="docs/images/snapattend/dosen_21_profil_dosen.jpeg" width="125" alt="Profil Dosen"/> | <img src="docs/images/snapattend/dosen_22_profil_konfigurasi.jpeg" width="125" alt="Threshold AI"/> | <img src="docs/images/snapattend/dosen_23_faq_bantuan_logout.jpeg" width="125" alt="FAQ & Logout"/> |
+| *Filter sesi Semua, Selesai, dan Berlangsung.* | *Tingkat kehadiran kelas (100%, 75%, 37%).* | *Daftar arsip seluruh sesi kelas.* | *Informasi NIP, Program Studi, & Biometrik.* | *Pengaturan ambang batas Cosine (0.45).* | *FAQ kendala dan tombol keluar aman.* |
+
+</details>
+
+---
+
+## 🛠️ Detail Teknis & Spesifikasi Sistem (Klik untuk Membuka)
+
+<details>
+<summary><b>🏗️ Klik di Sini untuk Melihat Arsitektur Sistem & Alur Algoritma Hungarian</b></summary>
+<br>
 
 ```mermaid
 flowchart TD
-    subgraph MobileApp [Aplikasi Mobile Flutter (ABSAR Client)]
-        A[Buka Sesi Presensi] --> B[Kamera Presensi Kelas]
-        B -->|Live Frame Stream| B1[ML Kit Live Circles: Multi-Face Tracking]
-        B --> C[Kompresi EXIF & SHA-256 Hashing]
-        C --> D[Kirim POST /attendance/recognize]
-        H[Terima Hasil JSON] --> I[Render Bounding Box & Label AI Santri]
-        I --> J[Finalisasi Sesi Presensi]
+    subgraph MobileApp [Aplikasi Mobile Android SnapAttend]
+        A[Dosen Membuka Sesi Presensi] --> B[Kamera Presensi Kelas]
+        B -->|Live Frame ML Kit| B1[Live Face Circles & Counter]
+        B -->|Shutter Multi-Capture| C[Kompresi EXIF & Header Paket]
+        C -->|POST /attendance/recognize| D[Kirim ke Server Backend]
+        I[Menerima Hasil JSON Presensi] --> J[Render Badge Hadir AI & Rekap]
+        J --> K[Finalisasi Sesi & Kunci Presensi]
     end
 
-    subgraph BackendServer [Server AI FastAPI (ABSAR Engine)]
-        D --> E[Decode Citra & InsightFace Detection]
-        E --> F[Ekstraksi 512-D ArcFace Embeddings]
-        F --> G[Hungarian Bipartite Matching vs Database]
-        G --> H
-        J --> K[Update Status Hadir & Perhitungan Poin Disiplin]
-        K --> L[(Database SQLite: presensi.db)]
+    subgraph BackendServer [Server AI FastAPI & InsightFace Engine]
+        D --> E[Ekstraksi Citra Ruangan Kelas]
+        E --> F[InsightFace Buffalo_L: Face Detection & Alignment]
+        F --> G[Ekstraksi Vektor ArcFace 512-Dimensi]
+        G --> H[Hungarian Bipartite Graph Matching vs Database]
+        H --> I
+        K --> L[Kalkulasi Poin Disiplin: +10 Hadir / -10 Alpa]
+        L --> M[(Database SQLite: presensi.db)]
     end
 ```
 
----
+### Algoritma Pencocokan Hungarian (Bipartite Graph Matching)
+Untuk mencegah kesalahan di mana dua mahasiswa yang mirip tertukar atau satu mahasiswa diabsen dua kali pada dua wajah berdekatan:
+$$\min \sum_{i=1}^{M} \sum_{j=1}^{N} C_{ij} X_{ij}$$
+* $C_{ij} = 1 - \cos(\mathbf{e}_i, \mathbf{d}_j)$ adalah jarak kosinus antara embedding wajah tangkapan kamera ($\mathbf{e}_i$) dan embedding database ($\mathbf{d}_j$).
+* Algoritma Hungarian menemukan pemetaan global optimal 1-to-1 dengan kompleksitas $\mathcal{O}(V^3)$ yang dieksekusi dalam waktu < 20 milidetik.
 
-## 📱 Galeri Demo & Tampilan Antarmuka
+</details>
 
-| 1. Login ABSAR | 2. Live Sensor HUD X,Y,Z | 3. Live Deteksi Kelas | 4. Hasil AI Recognition |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/images/01_home_menu.png" width="210" alt="Login ABSAR"/> | <img src="docs/images/03_camera_viewfinder.png" width="210" alt="HUD Sensor"/> | <img src="docs/images/04_ai_recognition_result.png" width="210" alt="Kamera Kelas"/> | <img src="docs/images/04_ai_recognition_result.png" width="210" alt="Hasil AI"/> |
-| *Antarmuka login resmi bertema ABSAR, aman & siap produksi.* | *Live Sensor HUD X,Y,Z memandu 5 pose wajah santri secara presisi.* | *Lingkaran pelacakan multi-wajah live stream pada ruang halaqah.* | *Kotak hijau identitas santri terverifikasi dengan confidence score.* |
+<br>
 
----
+<details>
+<summary><b>📡 Klik di Sini untuk Melihat Dokumentasi Endpoint RESTful API Backend</b></summary>
+<br>
 
-## 📖 Panduan Penggunaan (Ustadz & Santri)
-
-### A. Alur Ustadz / Pengajar (Presensi Kelas)
-1. **Login Akun Ustadz**: Masukkan email lembaga dan kata sandi akun Anda.
-2. **Pilih Sesi Kelas**:
-   * Pilih mata pelajaran / halaqah dan nomor pertemuan.
-   * Tekan **Mulai Sesi Presensi**.
-3. **Ambil Foto Kelas**:
-   * Arahkan kamera ke seluruh santri di ruangan belajar.
-   * Perhatikan indikator lingkaran live pada wajah-wajah santri yang terdeteksi.
-   * Tekan tombol kamera (atau balik ke kamera depan bila diperlukan).
-   * *(Opsional)* Ambil hingga 5 sudut pemotretan untuk mencakup seluruh ruangan.
-4. **Verifikasi & Finalisasi**:
-   * Tinjau bounding box hijau pengenalan AI.
-   * Tekan **Selesaikan & Kunci Presensi** untuk mengunci absensi dan mencatat poin santri secara otomatis (+10 Poin hadir / -10 Poin alpa).
-
-### B. Alur Santri (Pendaftaran Wajah Baru)
-1. **Buka Menu Registrasi Wajah**:
-   * Masukkan **NIS (Nomor Induk Santri)** dan nama lengkap santri.
-2. **Ikuti Bimbingan 5 Pose Wajah dengan Sensor HUD**:
-   * **Pose 1 (Lurus)**: Wajah tegak lurus menghadap kamera.
-   * **Pose 2 (Kiri)**: Tengokkan kepala sedikit ke kiri.
-   * **Pose 3 (Kanan)**: Tengokkan kepala sedikit ke kanan.
-   * **Pose 4 (Dongak)**: Angkat dagu sedikit ke atas.
-   * **Pose 5 (Tunduk)**: Tundukkan kepala sedikit ke bawah.
-3. **Auto-Capture Hands-Free**: Sistem akan otomatis menjepret foto begitu sensor X, Y, Z terkunci dan status dinyatakan `[PAS]`.
-4. Setelah 5 pose selesai, vektor biometrik 512-dimensi tersimpan di server dan santri siap dideteksi otomatis saat sesi kelas berlangsung.
-
----
-
-## 💻 Panduan Instalasi & Menjalankan Sistem
-
-### Prasyarat Perangkat:
-* **Python**: Versi 3.10 atau 3.11 (disertai virtual environment `.venv`).
-* **Flutter SDK**: Versi 3.x (disertai Android SDK & Platform Tools ADB).
-* **File APK Rilis Resmi**: `ABSAR-Face-Attendance.apk` (Tersedia langsung di root repositori).
-
----
-
-### 1. Menjalankan Server Backend (FastAPI)
-
-1. Buka terminal dan masuk ke folder `backend`:
-   ```powershell
-   cd d:\ABSAR-Face-Attendance\backend
-   ```
-2. Aktifkan Virtual Environment:
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
-3. Jalankan server:
-   ```powershell
-   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-   ```
-4. Akses Swagger UI Dokumentasi API:
-   👉 **`http://localhost:8000/docs`**
-
-> [!TIP]
-> **Cara 1-Klik Instan**: Cukup dobel klik file **`JALANKAN_SERVER.bat`** di direktori utama.
-
----
-
-### 2. Memasang & Menjalankan Aplikasi Mobile (ABSAR & SnapAttend)
-
-Kedua aplikasi dapat dipasang berdampingan di satu HP tanpa saling menimpa karena memiliki ID paket (*Application ID*) yang berbeda:
-
-* 🟢 **Aplikasi ABSAR (Lomba: Ustadz & Santri — `com.absar.attendance`)**:
-  * **Build & Pasang Otomatis**: Dobel klik 👉 **`BUILD_ABSAR.bat`**
-  * **Pasang Cepat (Tanpa Kompilasi Ulang)**: Dobel klik 👉 **`INSTALL_ABSAR.bat`**
-  * **Kode Sumber**: Folder `mobile_absar/`
-
-* 🔵 **Aplikasi SnapAttend (Kuliah: Dosen & Mahasiswa — `com.um.snapattend`)**:
-  * **Build & Pasang Otomatis**: Dobel klik 👉 **`BUILD_SNAPATTEND.bat`**
-  * **Pasang Cepat (Tanpa Kompilasi Ulang)**: Dobel klik 👉 **`INSTALL_SNAPATTEND.bat`**
-  * **Kode Sumber**: Folder `mobile_snapattend/`
-
-> [!NOTE]
-> **Database Bersama (Shared Database)**: Kedua aplikasi di HP terhubung ke server backend lokal yang sama (`http://127.0.0.1:8000` via USB atau Wi-Fi). Data wajah santri/mahasiswa yang didaftarkan di ABSAR otomatis dapat langsung dikenali di SnapAttend, begitu juga sebaliknya!
-
----
-
-## 🔌 Mode Konektivitas Jaringan (USB vs Wi-Fi LAN)
-
-Aplikasi memiliki menu konfigurasi alamat IP backend yang dapat diakses melalui ikon gerigi ⚙️ di pojok kanan atas layar login.
-
----
-
-### ⚡ Opsi 1: Mode USB Kabel (Paling Stabil & 100% Offline)
-Sangat ideal untuk ruangan kelas atau ma'had yang tidak memiliki akses internet, atau jaringan Wi-Fi yang menerapkan *AP Client Isolation*:
-
-1. Jalankan server backend: dobel klik **`JALANKAN_SERVER.bat`**.
-2. Hubungkan HP ke laptop dengan kabel data USB (USB Debugging aktif).
-3. Sambungkan jalur port USB: dobel klik **`HUBUNGKAN_USB.bat`**.
-4. Di aplikasi HP: Buka menu Pengaturan Server (⚙️) -> masukkan `http://127.0.0.1:8000` -> Tekan **Simpan & Tes Koneksi**.
-
----
-
-### 📶 Opsi 2: Mode Wi-Fi Lokal / LAN (Nirkabel Penuh)
-Cocok digunakan jika laptop dan HP terhubung pada satu jaringan Wi-Fi / Hotspot lokal yang sama:
-
-1. Jalankan **`JALANKAN_SERVER.bat`**.
-2. Jendela terminal secara otomatis mendeteksi dan menampilkan IP Wi-Fi laptop Anda, contoh:
-   ```text
-   Alamat URL Server untuk Aplikasi HP:
-     [1] Mode USB Kabel : http://127.0.0.1:8000  (Statis)
-     [2] Mode Wi-Fi     : http://192.168.1.15:8000 (Terdeteksi Otomatis!)
-   ```
-3. Di HP Anda: Buka Pengaturan Server (⚙️) -> masukkan URL Wi-Fi di atas -> Tekan **Simpan & Tes Koneksi**.
-
----
-
-## 📡 Dokumentasi Endpoint RESTful API Backend
-
-| Metode | Endpoint | Deskripsi | Status Sukses |
+| Metode | Endpoint | Deskripsi Fungsi | Status HTTP |
 | :---: | :--- | :--- | :---: |
-| `GET` | `/health` | Pemeriksaan kesehatan server & status model InsightFace | `200 OK` |
-| `POST` | `/auth/login` | Autentikasi akun Ustadz / Santri (SHA-256 Auth) | `200 OK` |
-| `POST` | `/auth/register` | Pendaftaran akun baru (Ustadz / Santri) | `201 Created` |
-| `GET` | `/classes` | Mengambil daftar seluruh kelas / halaqah aktif | `200 OK` |
-| `POST` | `/classes` | Membuat kelas baru dengan kode & jadwal | `201 Created` |
-| `POST` | `/classes/{id}/roster/csv` | Impor data roster santri massal via file CSV | `200 OK` |
-| `GET` | `/students/lookup` | Verifikasi keberadaan NIS santri di dalam database | `200 OK` |
-| `POST` | `/students/{id}/faces` | Mendaftarkan 5 vektor biometrik pose wajah santri | `201 Created` |
-| `POST` | `/sessions` | Membuka sesi presensi kelas baru | `201 Created` |
+| `GET` | `/health` | Pengecekan kondisi server & kesiapan model InsightFace | `200 OK` |
+| `POST` | `/auth/login` | Login Dosen / Mahasiswa dengan hashing kata sandi aman | `200 OK` |
+| `POST` | `/auth/register` | Pendaftaran akun pengguna baru | `201 Created` |
+| `GET` | `/classes` | Mengambil seluruh daftar mata kuliah aktif | `200 OK` |
+| `POST` | `/classes` | Membuat mata kuliah baru beserta jadwal | `201 Created` |
+| `POST` | `/classes/{id}/roster/csv` | Impor data mahasiswa kelas secara massal dari berkas CSV | `200 OK` |
+| `GET` | `/students/lookup` | Memeriksa keberadaan NIM mahasiswa di database | `200 OK` |
+| `POST` | `/students/{id}/faces` | Mendaftarkan 5 vektor biometrik pose wajah mahasiswa | `201 Created` |
+| `POST` | `/sessions` | Membuka sesi presensi perkuliahan baru | `201 Created` |
 | `GET` | `/sessions/{id}` | Mengambil data kehadiran sesi real-time | `200 OK` |
 | `POST` | `/attendance/recognize` | Ekstraksi InsightFace multi-wajah & pencocokan Hungarian | `200 OK` |
-| `POST` | `/sessions/{id}/finalize` | Menutup sesi, mengunci kehadiran, dan kalkulasi poin | `200 OK` |
-| `GET` | `/points?class_id={id}` | Leaderboard peringkat kedisiplinan santri per kelas | `200 OK` |
+| `POST` | `/sessions/{id}/finalize` | Menutup sesi, mengunci kehadiran, dan update poin | `200 OK` |
+| `GET` | `/points?class_id={id}` | Leaderboard poin kedisiplinan mahasiswa per kelas | `200 OK` |
 
----
+</details>
 
-## 📁 Struktur Repositori
+<br>
+
+<details>
+<summary><b>📁 Klik di Sini untuk Melihat Struktur Direktori Repositori Proyek</b></summary>
+<br>
 
 ```text
 ABSAR-Face-Attendance/
-├── ABSAR-Face-Attendance.apk       # File APK Rilis Resmi ABSAR (com.absar.attendance)
 ├── SnapAttend-v3.2.6.apk           # File APK Rilis Resmi SnapAttend (com.um.snapattend)
-├── BUILD_ABSAR.bat                 # 1-Klik Build & Pasang ABSAR ke HP
-├── BUILD_SNAPATTEND.bat            # 1-Klik Build & Pasang SnapAttend ke HP
-├── INSTALL_ABSAR.bat               # 1-Klik Pasang Cepat APK ABSAR ke HP
-├── INSTALL_SNAPATTEND.bat          # 1-Klik Pasang Cepat APK SnapAttend ke HP
-├── JALANKAN_SERVER.bat             # 1-Klik Jalankan Backend FastAPI (Melayani Kedua Aplikasi)
-├── HUBUNGKAN_USB.bat               # 1-Klik Hubungkan Port USB 8000 (Melayani Kedua Aplikasi)
-├── backend/                        # Layanan Backend AI (Python / FastAPI) & Database Bersama
+├── BUILD_SNAPATTEND.bat            # 1-Klik Otomatis Kompilasi & Pasang SnapAttend ke HP
+├── INSTALL_SNAPATTEND.bat          # 1-Klik Pasang Cepat APK SnapAttend ke HP via ADB
+├── JALANKAN_SERVER.bat             # 1-Klik Jalankan Server Backend AI FastAPI
+├── HUBUNGKAN_USB.bat               # 1-Klik Hubungkan Port Reverse Tunnel USB (Port 8000)
+├── LIHAT_DATA_SANTRI.bat           # 1-Klik Buka Dashboard Visual Roster & Embeddings
+├── CEK_STATUS_SANTRI.bat           # 1-Klik Periksa Integritas Database Peserta
+│
+├── backend/                        # Server Backend AI (FastAPI & InsightFace)
 │   ├── app/
-│   │   ├── core/                   # Konfigurasi, Database Engine, & Keamanan
-│   │   ├── models/                 # Model Tabel SQLAlchemy ORM
-│   │   ├── routers/                # Endpoint API (Attendance, Auth, Classes, Points, Students)
-│   │   ├── schemas/                # Skema Validasi Pydantic
-│   │   ├── services/               # Mesin InsightFace AI ArcFace & Algoritma Hungarian
-│   │   └── main.py                 # Titik Masuk Utama FastAPI
-│   ├── .env                        # Hyperparameter Ambang Batas Deteksi Wajah
-│   ├── presensi.db                 # Database SQLite Utama Bersama (Mode WAL)
+│   │   ├── core/                   # Konfigurasi Database Engine & Keamanan Hashing
+│   │   ├── models/                 # Definisi Model Tabel SQLAlchemy ORM
+│   │   ├── routers/                # Endpoint API (Auth, Attendance, Classes, Points, Students)
+│   │   ├── schemas/                # Skema Validasi Data Pydantic
+│   │   ├── services/               # Mesin InsightFace AI ArcFace & Solver Hungarian
+│   │   └── main.py                 # Titik Masuk Utama Server FastAPI
+│   ├── .env                        # Hyperparameter Ambang Batas Pengenalan (Threshold)
+│   ├── presensi.db                 # Database SQLite Utama (Mode WAL Terpadu)
 │   ├── requirements.txt            # Dependensi Pustaka Python
 │   └── reset_db.py                 # Utilitas Pembersih & Reset Database
-├── docs/                           # Dokumentasi & Berkas Lomba Resmi
-│   ├── images/                     # Tangkapan Layar Demo Antarmuka Aplikasi
-│   ├── PROPOSAL_INOVASI_LOMBA_ABSAR.md # Dokumen Proposal & Pitch Deck Lomba
-│   ├── DESIGN SPEC ... .md         # Spesifikasi Arsitektur Sistem Terpadu
-│   └── MANUAL_BOOK_PANDUAN ... .md # Buku Panduan Penggunaan Resmi
-├── mobile_absar/                   # Klien Android ABSAR (Lomba: Ustadz & Santri)
-│   ├── android/app/build.gradle.kts # Package: com.absar.attendance
-│   ├── lib/                        # Antarmuka Resmi ABSAR
-│   └── pubspec.yaml                # Dependensi Mobile ABSAR
-├── mobile_snapattend/              # Klien Android SnapAttend (Kuliah: Dosen & Mahasiswa)
-│   ├── android/app/build.gradle.kts # Package: com.um.snapattend
-│   ├── lib/                        # Antarmuka Asli SnapAttend v3.2.6
-│   └── pubspec.yaml                # Dependensi Mobile SnapAttend
-├── .gitignore                      # Konfigurasi Eksklusi File Git
-└── README.md                       # Dokumentasi Resmi Proyek
+│
+├── mobile_snapattend/              # Kode Sumber Aplikasi Flutter SnapAttend v3.2.6
+│   ├── android/app/build.gradle.kts # Package ID: com.um.snapattend
+│   ├── lib/
+│   │   ├── core/                   # Tema Dark Glassmorphism, API Client, Utilitas
+│   │   ├── features/
+│   │   │   ├── attendance/         # Kamera Presensi Kelas, Result Screen, Leaderboard
+│   │   │   ├── auth/               # Layar Login Dosen & Mahasiswa
+│   │   │   ├── classes/            # Manajemen Kelas & Roster Mahasiswa
+│   │   │   ├── dosen/              # Shell Dosen (Beranda, Riwayat, Kelas, Profil)
+│   │   │   ├── mahasiswa/          # Shell Mahasiswa (Beranda, Kalender Riwayat, Profil)
+│   │   │   ├── registration/       # Kamera Sensor HUD X,Y,Z & Auto-Capture Wajah
+│   │   │   └── settings/           # Pengaturan IP Server & Uji Koneksi
+│   │   └── main.dart               # Titik Masuk Utama Aplikasi Flutter
+│   └── pubspec.yaml                # Dependensi Pustaka Mobile Flutter
+│
+├── docs/                           # Dokumentasi & Aset Grafis Resmi
+│   └── images/
+│       └── snapattend/             # 30 Berkas Tangkapan Layar Resmi (Role Mahasiswa & Dosen)
+│
+├── README_ABSAR.md                 # Arsip Dokumentasi Resmi ABSAR (Tersimpan Aman)
+└── README.md                       # Dokumentasi Utama Proyek (Fokus SnapAttend v3.2.6)
 ```
+
+</details>
 
 ---
 
-## 📄 Lisensi & Tim Pengembang
+## 👥 Tim Pengembang & Lisensi
 
-Proyek inovasi ini dikembangkan dan dirancang sebagai platform presensi cerdas terpadu berbasis kecerdasan buatan (*Artificial Intelligence*) untuk meningkatkan transparansi dan kedisiplinan lembaga pendidikan:
+Platform presensi cerdas **SnapAttend v3.2.6** dirancang dan dikembangkan oleh mahasiswa Program Studi S1 Teknik Informatika, Fakultas Teknik, **Universitas Negeri Malang (UM)**:
 
-* **Ketua Tim & Pengembang**: Asyam Sakhi Maulana (240535600363)
-* **Anggota Tim & Pengembang**: Emil Mustafidul Walida Ismani
- (240342604456)
-* **Institusi Asal**: S1 Teknik Informatika dan S1 Biologi Fakultas Teknik dan Fakultas MIPA, Universitas Negeri Malang (UM)
-* **Lisensi**: Terdistribusi di bawah lisensi terbuka [MIT License](LICENSE).
+* 👨‍💻 **Ketua Tim & Pengembang**: **Asyam Sakhi Maulana** (NIM: `240535600363`)
+* 👨‍💻 **Anggota Tim & Pengembang**: **Daffa Aleia Amrita Waskitha** (NIM: `240535612453`)
+* 🏛️ **Institusi**: S1 Teknik Informatika, Departemen Teknik Elektro dan Informatika, Fakultas Teknik, **Universitas Negeri Malang (UM)**
+* 📄 **Lisensi**: Terdistribusi secara terbuka di bawah lisensi resmi [MIT License](LICENSE).
 
 <div align="center">
-  <sub><b>ABSAR (أَبْصَار)</b> — <i>"Satu Jepretan Kelas Tanpa Titip Absen"</i> • Memajukan Efisiensi dan Kejujuran Akademik Berbasis Edge AI.</sub>
+  <sub><b>SnapAttend v3.2.6</b> — <i>"Satu Jepretan Kelas Cerdas, Presensi Akurat Tanpa Titip Absen"</i> • Universitas Negeri Malang.</sub>
 </div>
