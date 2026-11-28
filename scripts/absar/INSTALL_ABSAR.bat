@@ -1,10 +1,10 @@
 @echo off
 title Pasang ABSAR ke HP
-cd /d "%~dp0"
+for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
+cd /d "%ROOT%"
 
 echo ========================================================
 echo        PASANG ABSAR FACE ATTENDANCE KE HP
-echo        "Satu Jepretan Kelas Tanpa Titip Absen"
 echo        Package ID: com.absar.attendance
 echo ========================================================
 echo.
@@ -17,20 +17,20 @@ echo 1. Memeriksa koneksi HP...
 %ADB_BIN% devices
 echo.
 
-if not exist "%~dp0ABSAR-Face-Attendance.apk" (
-    echo [ERROR] File ABSAR-Face-Attendance.apk belum ditemukan.
-    echo Silakan jalankan BUILD_ABSAR.bat terlebih dahulu untuk membuat file APK rilis.
+if not exist "%ROOT%\releases\absar\ABSAR-Face-Attendance.apk" (
+    echo [ERROR] File releases\absar\ABSAR-Face-Attendance.apk belum ditemukan.
+    echo Silakan jalankan scripts\absar\BUILD_ABSAR.bat terlebih dahulu.
     pause
     exit /b 1
 )
 
 echo 2. Menginstall ABSAR ke HP Anda (com.absar.attendance)...
-%ADB_BIN% install -r "%~dp0ABSAR-Face-Attendance.apk"
+%ADB_BIN% install -r "%ROOT%\releases\absar\ABSAR-Face-Attendance.apk"
 if %errorlevel% neq 0 (
     echo.
     echo [INFO] Mencoba install ulang...
     %ADB_BIN% uninstall com.absar.attendance
-    %ADB_BIN% install "%~dp0ABSAR-Face-Attendance.apk"
+    %ADB_BIN% install "%ROOT%\releases\absar\ABSAR-Face-Attendance.apk"
 )
 
 echo.

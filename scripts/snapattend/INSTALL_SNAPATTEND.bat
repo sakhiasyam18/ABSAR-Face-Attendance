@@ -1,6 +1,7 @@
 @echo off
 title Pasang SnapAttend v3.2.6 ke HP
-cd /d "%~dp0"
+for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
+cd /d "%ROOT%"
 
 echo ========================================================
 echo        PASANG SNAPATTEND v3.2.6 LANGSUNG KE HP
@@ -16,20 +17,20 @@ echo 1. Memeriksa koneksi HP...
 %ADB_BIN% devices
 echo.
 
-if not exist "%~dp0SnapAttend-v3.2.6.apk" (
-    echo [ERROR] File SnapAttend-v3.2.6.apk belum ditemukan.
-    echo Silakan jalankan BUILD_SNAPATTEND.bat terlebih dahulu untuk membuat file APK rilis.
+if not exist "%ROOT%\releases\snapattend\SnapAttend-v3.2.6.apk" (
+    echo [ERROR] File releases\snapattend\SnapAttend-v3.2.6.apk belum ditemukan.
+    echo Silakan jalankan scripts\snapattend\BUILD_SNAPATTEND.bat terlebih dahulu.
     pause
     exit /b 1
 )
 
 echo 2. Menginstall SnapAttend ke HP Anda (com.um.snapattend)...
-%ADB_BIN% install -r "%~dp0SnapAttend-v3.2.6.apk"
+%ADB_BIN% install -r "%ROOT%\releases\snapattend\SnapAttend-v3.2.6.apk"
 if %errorlevel% neq 0 (
     echo.
     echo [INFO] Mencoba install ulang...
     %ADB_BIN% uninstall com.um.snapattend
-    %ADB_BIN% install "%~dp0SnapAttend-v3.2.6.apk"
+    %ADB_BIN% install "%ROOT%\releases\snapattend\SnapAttend-v3.2.6.apk"
 )
 
 echo.

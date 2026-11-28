@@ -1,6 +1,7 @@
 @echo off
 title ABSAR - Build dan Deploy ke HP
-cd /d "%~dp0"
+for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
+cd /d "%ROOT%"
 
 echo ========================================================
 echo        ABSAR - NEXT-GEN AI VISION ATTENDANCE
@@ -19,11 +20,11 @@ echo [LANGKAH 1/3] Membangun APK Rilis ABSAR (Android)...
 echo Menjalankan Flutter Build Release APK...
 echo.
 
-if exist "%~dp0mobile_absar\build\app\outputs\flutter-apk\app-release.apk" (
-    del /f /q "%~dp0mobile_absar\build\app\outputs\flutter-apk\app-release.apk"
+if exist "%ROOT%\mobile_absar\build\app\outputs\flutter-apk\app-release.apk" (
+    del /f /q "%ROOT%\mobile_absar\build\app\outputs\flutter-apk\app-release.apk"
 )
 
-cd /d "%~dp0mobile_absar"
+cd /d "%ROOT%\mobile_absar"
 call "%FLUTTER_BIN%" build apk --release
 
 if %errorlevel% neq 0 (
@@ -35,7 +36,7 @@ if %errorlevel% neq 0 (
     exit /b %errorlevel%
 )
 
-if not exist "%~dp0mobile_absar\build\app\outputs\flutter-apk\app-release.apk" (
+if not exist "%ROOT%\mobile_absar\build\app\outputs\flutter-apk\app-release.apk" (
     echo.
     echo ========================================================
     echo [GAGAL] Kompilasi APK belum menghasilkan file app-release.apk.
@@ -44,13 +45,14 @@ if not exist "%~dp0mobile_absar\build\app\outputs\flutter-apk\app-release.apk" (
     exit /b 1
 )
 
-cd /d "%~dp0"
-copy /Y "%~dp0mobile_absar\build\app\outputs\flutter-apk\app-release.apk" "%~dp0ABSAR-Face-Attendance.apk"
+if not exist "%ROOT%\releases\absar" mkdir "%ROOT%\releases\absar"
+cd /d "%ROOT%"
+copy /Y "%ROOT%\mobile_absar\build\app\outputs\flutter-apk\app-release.apk" "%ROOT%\releases\absar\ABSAR-Face-Attendance.apk"
 
 echo.
 echo ========================================================
 echo [BERHASIL] File APK Resmi Siap:
-echo Lokasi File: %~dp0ABSAR-Face-Attendance.apk
+echo Lokasi File: %ROOT%\releases\absar\ABSAR-Face-Attendance.apk
 echo ========================================================
 echo.
 
@@ -63,12 +65,12 @@ if exist "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" set ADB_BIN="%LOCAL
 
 echo.
 echo Menginstall ABSAR ke HP Anda (com.absar.attendance)...
-%ADB_BIN% install -r "%~dp0ABSAR-Face-Attendance.apk"
+%ADB_BIN% install -r "%ROOT%\releases\absar\ABSAR-Face-Attendance.apk"
 if %errorlevel% neq 0 (
     echo.
     echo [INFO] Mencoba install ulang...
     %ADB_BIN% uninstall com.absar.attendance
-    %ADB_BIN% install "%~dp0ABSAR-Face-Attendance.apk"
+    %ADB_BIN% install "%ROOT%\releases\absar\ABSAR-Face-Attendance.apk"
 )
 
 echo Mengaktifkan jalur USB Port 8000 (Mode USB)...
@@ -85,7 +87,7 @@ echo [LANGKAH 3/3] Menjalankan Server Backend Laptop (PC)...
 echo ========================================================
 echo.
 echo Membuka Server Backend di jendela terpisah...
-start "Server Backend ABSAR" cmd /k "%~dp0JALANKAN_SERVER.bat"
+start "Server Backend ABSAR" cmd /k "%ROOT%\JALANKAN_SERVER.bat"
 
 echo.
 echo ========================================================

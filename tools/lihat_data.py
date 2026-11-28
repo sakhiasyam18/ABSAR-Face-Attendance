@@ -6,7 +6,7 @@ from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(BASE_DIR, "backend", "presensi.db")
-HTML_PATH = os.path.join(BASE_DIR, "DASHBOARD_SANTRI.html")
+HTML_PATH = os.path.join(BASE_DIR, "tools", "DASHBOARD_SANTRI.html")
 
 def fetch_data():
     conn = sqlite3.connect(DB_PATH)

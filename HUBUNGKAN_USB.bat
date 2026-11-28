@@ -11,6 +11,6 @@ if exist "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" set ADB_BIN="%LOCAL
 %ADB_BIN% reverse tcp:8000 tcp:8000
 echo.
 echo [BERHASIL] Port USB reverse tcp:8000 telah terhubung!
-echo Di HP Anda: Buka Pengaturan Server -> Gunakan http://127.0.0.1:8000
+echo Di HP Anda: Buka Pengaturan Server -^> Gunakan http://127.0.0.1:8000
 echo ========================================================
 pause
