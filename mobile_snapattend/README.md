@@ -1,4 +1,4 @@
-# 📸 SnapAttend v3.2.6 — Sistem Presensi Wajah Cerdas Terpadu Berbasis AI
+﻿# 📸 SnapAttend v3.2.6 — Sistem Presensi Wajah Cerdas Terpadu Berbasis AI
 ### Universitas Negeri Malang (UM)
 
 <div align="center">
@@ -36,7 +36,7 @@
 
 | 1. Dashboard Dosen | 2. Kamera Presensi AI Kelas | 3. Dashboard Mahasiswa |
 | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_04_beranda_statistik.jpeg" width="220" alt="Dashboard Dosen"/> | <img src="docs/images/snapattend/dosen_13_kamera_presensi_ai.jpeg" width="220" alt="Kamera AI Dosen"/> | <img src="docs/images/snapattend/mahasiswa_01_dashboard.jpeg" width="220" alt="Dashboard Mahasiswa"/> |
+| <img src="../docs/images/snapattend/dosen_04_beranda_statistik.jpeg" width="220" alt="Dashboard Dosen"/> | <img src="../docs/images/snapattend/dosen_13_kamera_presensi_ai.jpeg" width="220" alt="Kamera AI Dosen"/> | <img src="../docs/images/snapattend/mahasiswa_01_dashboard.jpeg" width="220" alt="Dashboard Mahasiswa"/> |
 | *Ringkasan statistik kelas & jadwal harian.* | *Deteksi multi-wajah live stream kelas.* | *Laporan persentase kehadiran & status.* |
 
 ---
@@ -49,8 +49,8 @@ Sistem SnapAttend menyediakan **3 opsi jalur fleksibel** untuk menjalankan (*boo
 Cocok untuk Dosen atau Pengguna Windows tanpa perlu membuka terminal atau mengetik perintah:
 1. **Jalankan Server Backend AI**: Dobel klik 👉 **`JALANKAN_SERVER.bat`** *(Server FastAPI otomatis mendeteksi IP Wi-Fi laptop & aktif di port 8000)*.
 2. **Pasang Aplikasi ke HP Android**:
-   * **Pasang Cepat APK Siap Pakai**: Dobel klik 👉 **`INSTALL_SNAPATTEND.bat`** *(APK `SnapAttend-v3.2.6.apk` langsung terpasang ke HP)*.
-   * **Kompilasi Ulang**: Dobel klik 👉 **`BUILD_SNAPATTEND.bat`** *(Build Flutter release & otomatis install)*.
+   * **Pasang Cepat APK Siap Pakai**: Dobel klik 👉 **`scripts\snapattend\INSTALL_SNAPATTEND.bat`** *(APK `releases\snapattend\SnapAttend-v3.2.6.apk` langsung terpasang ke HP)*.
+   * **Kompilasi Ulang**: Dobel klik 👉 **`scripts\snapattend\BUILD_SNAPATTEND.bat`** *(Build Flutter release & otomatis install)*.
 3. **Hubungkan Port USB**: Dobel klik 👉 **`HUBUNGKAN_USB.bat`** *(Membuka reverse tunnel ADB port 8000)*.
 4. **Buka Aplikasi**: Login menggunakan akun Dosen (`ashar@um.ac.id`) atau Mahasiswa (`asyam.um.ac.id`).
 
@@ -96,13 +96,13 @@ Sangat ideal saat perkuliahan berlangsung di ruang kelas tanpa Wi-Fi, sinyal lem
 ### A. Dashboard & Jadwal Kelas Mahasiswa
 | 1. Dashboard Utama | 2. Daftar Kelas Hari Ini | 3. Riwayat Kehadiran Terbaru |
 | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/mahasiswa_01_dashboard.jpeg" width="220" alt="Dashboard Mahasiswa"/> | <img src="docs/images/snapattend/mahasiswa_02_kelas_hari_ini.jpeg" width="220" alt="Kelas Hari Ini"/> | <img src="docs/images/snapattend/mahasiswa_03_history_terbaru.jpeg" width="220" alt="Riwayat Terbaru"/> |
+| <img src="../docs/images/snapattend/mahasiswa_01_dashboard.jpeg" width="220" alt="Dashboard Mahasiswa"/> | <img src="../docs/images/snapattend/mahasiswa_02_kelas_hari_ini.jpeg" width="220" alt="Kelas Hari Ini"/> | <img src="../docs/images/snapattend/mahasiswa_03_history_terbaru.jpeg" width="220" alt="Riwayat Terbaru"/> |
 | *Persentase kehadiran 85% (Donut Chart), chip status Hadir (11), Sakit (0), Izin (0), Alpa (2).* | *Jadwal kuliah aktif hari ini: Visual Game Komputer (VGK), ruang kelas & jam kuliah.* | *Riwayat sesi perkuliahan terbaru beserta status kehadiran mahasiswa.* |
 
 ### B. Kalender Kehadiran, Profil & Bantuan
 | 4. Kalender Riwayat Interaktif | 5. Profil Mahasiswa & Biometrik | 6. Informasi Akun Akademik | 7. Bantuan & Tanya Jawab (FAQ) |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/mahasiswa_04_riwayat_kalender.jpeg" width="180" alt="Kalender Riwayat"/> | <img src="docs/images/snapattend/mahasiswa_05_profil.jpeg" width="180" alt="Profil Mahasiswa"/> | <img src="docs/images/snapattend/mahasiswa_06_detail_akun.jpeg" width="180" alt="Detail Akun"/> | <img src="docs/images/snapattend/mahasiswa_07_faq_bantuan.jpeg" width="180" alt="FAQ Bantuan"/> |
+| <img src="../docs/images/snapattend/mahasiswa_04_riwayat_kalender.jpeg" width="180" alt="Kalender Riwayat"/> | <img src="../docs/images/snapattend/mahasiswa_05_profil.jpeg" width="180" alt="Profil Mahasiswa"/> | <img src="../docs/images/snapattend/mahasiswa_06_detail_akun.jpeg" width="180" alt="Detail Akun"/> | <img src="../docs/images/snapattend/mahasiswa_07_faq_bantuan.jpeg" width="180" alt="FAQ Bantuan"/> |
 | *Kalender bulanan interaktif dengan penanda kehadiran sesi per tanggal.* | *Status biometrik: Wajah Terdaftar InsightFace 512-D & tombol update wajah.* | *Rincian identitas resmi: Email kampus, NIM, Program Studi S1 Teknik Informatika.* | *Bottom sheet panduan jika wajah tidak terdeteksi atau cara perbarui foto.* |
 
 </details>
@@ -116,37 +116,37 @@ Sangat ideal saat perkuliahan berlangsung di ruang kelas tanpa Wi-Fi, sinyal lem
 ### A. Login & Konfigurasi Jaringan Server
 | 1. Login SnapAttend | 2. Login Mode Wi-Fi | 3. Pengaturan Server & IP |
 | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_01_login.jpeg" width="220" alt="Login Dosen"/> | <img src="docs/images/snapattend/dosen_02_login_wifi.jpeg" width="220" alt="Login Wi-Fi"/> | <img src="docs/images/snapattend/dosen_03_pengaturan_server.jpeg" width="220" alt="Pengaturan IP"/> |
+| <img src="../docs/images/snapattend/dosen_01_login.jpeg" width="220" alt="Login Dosen"/> | <img src="../docs/images/snapattend/dosen_02_login_wifi.jpeg" width="220" alt="Login Wi-Fi"/> | <img src="../docs/images/snapattend/dosen_03_pengaturan_server.jpeg" width="220" alt="Pengaturan IP"/> |
 | *Autentikasi resmi akun Dosen dengan kredensial kampus UM.* | *Indikator status jaringan: Mode Wi-Fi Aktif di bilah header.* | *Uji koneksi backend real-time dengan preset Wi-Fi LAN dan USB Tunnel.* |
 
 ### B. Dashboard Dosen & Manajemen Kelas
 | 4. Dashboard Dosen | 5. Jadwal Perkuliahan Hari Ini | 6. Manajemen Kelas & Roster | 7. Modal Tambah Kelas Baru |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_04_beranda_statistik.jpeg" width="180" alt="Dashboard Dosen"/> | <img src="docs/images/snapattend/dosen_05_jadwal_hari_ini.jpeg" width="180" alt="Jadwal Hari Ini"/> | <img src="docs/images/snapattend/dosen_06_manajemen_kelas.jpeg" width="180" alt="Manajemen Kelas"/> | <img src="docs/images/snapattend/dosen_07_tambah_kelas.jpeg" width="180" alt="Tambah Kelas"/> |
+| <img src="../docs/images/snapattend/dosen_04_beranda_statistik.jpeg" width="180" alt="Dashboard Dosen"/> | <img src="../docs/images/snapattend/dosen_05_jadwal_hari_ini.jpeg" width="180" alt="Jadwal Hari Ini"/> | <img src="../docs/images/snapattend/dosen_06_manajemen_kelas.jpeg" width="180" alt="Manajemen Kelas"/> | <img src="../docs/images/snapattend/dosen_07_tambah_kelas.jpeg" width="180" alt="Tambah Kelas"/> |
 | *Statistik utama: 10 Kelas, 156 Mahasiswa, 96 Vektor Wajah Terdaftar.* | *Daftar mata kuliah harian dengan akses cepat tombol presensi.* | *Filter mata kuliah per hari, tombol kelola Roster, Poin, dan Presensi.* | *Form penambahan mata kuliah: Kode kelas (# TIF-101), Ruangan, dan Jam.* |
 
 ### C. Alur Pembuatan Sesi Presensi Perkuliahan
 | 8. Form Sesi Baru | 9. Pilihan Dropdown Kelas | 10. Konfirmasi Sesi Siap | 11. Sesi & Roster Peserta | 12. Peringatan Cerdas Wajah |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_08_mulai_presensi_form.jpeg" width="150" alt="Form Sesi Baru"/> | <img src="docs/images/snapattend/dosen_09_dropdown_pilih_kelas.jpeg" width="150" alt="Dropdown Kelas"/> | <img src="docs/images/snapattend/dosen_10_sesi_siap.jpeg" width="150" alt="Sesi Siap"/> | <img src="docs/images/snapattend/dosen_11_sesi_presensi_roster.jpeg" width="150" alt="Sesi Roster"/> | <img src="docs/images/snapattend/dosen_12_warning_wajah_belum_daftar.jpeg" width="150" alt="Warning Belum Daftar"/> |
+| <img src="../docs/images/snapattend/dosen_08_mulai_presensi_form.jpeg" width="150" alt="Form Sesi Baru"/> | <img src="../docs/images/snapattend/dosen_09_dropdown_pilih_kelas.jpeg" width="150" alt="Dropdown Kelas"/> | <img src="../docs/images/snapattend/dosen_10_sesi_siap.jpeg" width="150" alt="Sesi Siap"/> | <img src="../docs/images/snapattend/dosen_11_sesi_presensi_roster.jpeg" width="150" alt="Sesi Roster"/> | <img src="../docs/images/snapattend/dosen_12_warning_wajah_belum_daftar.jpeg" width="150" alt="Warning Belum Daftar"/> |
 | *Penentuan pertemuan ke-, tanggal, dan waktu perkuliahan.* | *Pemilihan mata kuliah aktif yang diampu oleh Dosen.* | *Konfirmasi jumlah mahasiswa dan kesiapan data biometrik.* | *Daftar mahasiswa sesi presensi dengan status awal Belum Hadir.* | *Notifikasi peringatan jika ada mahasiswa yang belum merekam wajah.* |
 
 ### D. Kamera Multi-Face AI & Hasil Pengenalan Wajah
 | 13. Kamera Presensi AI Kelas | 14. Hasil Presensi Final (Hadir AI) | 15. Verifikasi Kehadiran Roster |
 | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_13_kamera_presensi_ai.jpeg" width="220" alt="Kamera AI"/> | <img src="docs/images/snapattend/dosen_14_hasil_presensi_selesai.jpeg" width="220" alt="Hasil Presensi Final"/> | <img src="docs/images/snapattend/dosen_15_hasil_presensi_scroll.jpeg" width="220" alt="Roster Hadir AI"/> |
+| <img src="../docs/images/snapattend/dosen_13_kamera_presensi_ai.jpeg" width="220" alt="Kamera AI"/> | <img src="../docs/images/snapattend/dosen_14_hasil_presensi_selesai.jpeg" width="220" alt="Hasil Presensi Final"/> | <img src="../docs/images/snapattend/dosen_15_hasil_presensi_scroll.jpeg" width="220" alt="Roster Hadir AI"/> |
 | *Viewfinder kamera dengan panduan grid dan deteksi multi-wajah.* | *Hasil komputasi AI: Badge hijau Hadir (AI) terverifikasi instan.* | *Pemeriksaan daftar mahasiswa yang telah hadir secara transparan.* |
 
 ### E. Gamifikasi Papan Peringkat (Leaderboard Disiplin)
 | 16. Papan Peringkat (Peringkat 1–5 Medali) | 17. Papan Peringkat (Peringkat 6–13) |
 | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_16_papan_peringkat_top.jpeg" width="250" alt="Leaderboard Top 5"/> | <img src="docs/images/snapattend/dosen_17_papan_peringkat_lanjutan.jpeg" width="250" alt="Leaderboard Lanjutan"/> |
+| <img src="../docs/images/snapattend/dosen_16_papan_peringkat_top.jpeg" width="250" alt="Leaderboard Top 5"/> | <img src="../docs/images/snapattend/dosen_17_papan_peringkat_lanjutan.jpeg" width="250" alt="Leaderboard Lanjutan"/> |
 | *Peringkat teratas mahasiswa dengan trofi Emas, Perak, Perunggu (+10 Poin Hadir).* | *Tampilan skor kedisiplinan berkeadilan untuk seluruh anggota kelas.* |
 
 ### F. Rekapitulasi Riwayat & Profil Dosen
 | 18. Riwayat Presensi Mingguan | 19. Rekap Persentase Kehadiran | 20. Arsip Sesi Perkuliahan | 21. Profil Dosen Pengampu | 22. Pengaturan Threshold AI | 23. Bantuan & Logout |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/images/snapattend/dosen_18_riwayat_presensi_mingguan.jpeg" width="125" alt="Riwayat Mingguan"/> | <img src="docs/images/snapattend/dosen_19_riwayat_presensi_tengah.jpeg" width="125" alt="Persentase Kehadiran"/> | <img src="docs/images/snapattend/dosen_20_riwayat_presensi_bawah.jpeg" width="125" alt="Arsip Sesi"/> | <img src="docs/images/snapattend/dosen_21_profil_dosen.jpeg" width="125" alt="Profil Dosen"/> | <img src="docs/images/snapattend/dosen_22_profil_konfigurasi.jpeg" width="125" alt="Threshold AI"/> | <img src="docs/images/snapattend/dosen_23_faq_bantuan_logout.jpeg" width="125" alt="FAQ & Logout"/> |
+| <img src="../docs/images/snapattend/dosen_18_riwayat_presensi_mingguan.jpeg" width="125" alt="Riwayat Mingguan"/> | <img src="../docs/images/snapattend/dosen_19_riwayat_presensi_tengah.jpeg" width="125" alt="Persentase Kehadiran"/> | <img src="../docs/images/snapattend/dosen_20_riwayat_presensi_bawah.jpeg" width="125" alt="Arsip Sesi"/> | <img src="../docs/images/snapattend/dosen_21_profil_dosen.jpeg" width="125" alt="Profil Dosen"/> | <img src="../docs/images/snapattend/dosen_22_profil_konfigurasi.jpeg" width="125" alt="Threshold AI"/> | <img src="../docs/images/snapattend/dosen_23_faq_bantuan_logout.jpeg" width="125" alt="FAQ & Logout"/> |
 | *Filter sesi Semua, Selesai, dan Berlangsung.* | *Tingkat kehadiran kelas (100%, 75%, 37%).* | *Daftar arsip seluruh sesi kelas.* | *Informasi NIP, Program Studi, & Biometrik.* | *Pengaturan ambang batas Cosine (0.45).* | *FAQ kendala dan tombol keluar aman.* |
 
 </details>
@@ -221,48 +221,62 @@ $$\min \sum_{i=1}^{M} \sum_{j=1}^{N} C_{ij} X_{ij}$$
 
 ```text
 ABSAR-Face-Attendance/
-├── SnapAttend-v3.2.6.apk           # File APK Rilis Resmi SnapAttend (com.um.snapattend)
-├── BUILD_SNAPATTEND.bat            # 1-Klik Otomatis Kompilasi & Pasang SnapAttend ke HP
-├── INSTALL_SNAPATTEND.bat          # 1-Klik Pasang Cepat APK SnapAttend ke HP via ADB
-├── JALANKAN_SERVER.bat             # 1-Klik Jalankan Server Backend AI FastAPI
-├── HUBUNGKAN_USB.bat               # 1-Klik Hubungkan Port Reverse Tunnel USB (Port 8000)
-├── LIHAT_DATA_SANTRI.bat           # 1-Klik Buka Dashboard Visual Roster & Embeddings
-├── CEK_STATUS_SANTRI.bat           # 1-Klik Periksa Integritas Database Peserta
+├── JALANKAN_SERVER.bat                  # 1-Klik Jalankan Server Backend AI Bersama
+├── HUBUNGKAN_USB.bat                    # 1-Klik Hubungkan Port Reverse Tunnel USB (8000)
+├── README.md                            # Dokumentasi Utama Proyek (Fokus SnapAttend v3.2.6)
+├── README_ABSAR.md                      # Dokumentasi Khusus ABSAR (Terpisah Aman)
 │
-├── backend/                        # Server Backend AI (FastAPI & InsightFace)
+├── backend/                             # Server Backend AI Bersama (FastAPI & InsightFace)
 │   ├── app/
-│   │   ├── core/                   # Konfigurasi Database Engine & Keamanan Hashing
-│   │   ├── models/                 # Definisi Model Tabel SQLAlchemy ORM
-│   │   ├── routers/                # Endpoint API (Auth, Attendance, Classes, Points, Students)
-│   │   ├── schemas/                # Skema Validasi Data Pydantic
-│   │   ├── services/               # Mesin InsightFace AI ArcFace & Solver Hungarian
-│   │   └── main.py                 # Titik Masuk Utama Server FastAPI
-│   ├── .env                        # Hyperparameter Ambang Batas Pengenalan (Threshold)
-│   ├── presensi.db                 # Database SQLite Utama (Mode WAL Terpadu)
-│   ├── requirements.txt            # Dependensi Pustaka Python
-│   └── reset_db.py                 # Utilitas Pembersih & Reset Database
+│   │   ├── core/                        # Konfigurasi Database Engine & Keamanan Hashing
+│   │   ├── models/                      # Definisi Model Tabel SQLAlchemy ORM
+│   │   ├── routers/                     # Endpoint API (Auth, Attendance, Classes, Points, Students)
+│   │   ├── schemas/                     # Skema Validasi Data Pydantic
+│   │   ├── services/                    # Mesin InsightFace AI ArcFace & Solver Hungarian
+│   │   └── main.py                      # Titik Masuk Utama Server FastAPI
+│   ├── .env                             # Hyperparameter Ambang Batas Pengenalan (Threshold)
+│   ├── presensi.db                      # Database SQLite Utama (Mode WAL Terpadu)
+│   ├── requirements.txt                 # Dependensi Pustaka Python
+│   └── reset_db.py                      # Utilitas Pembersih & Reset Database
 │
-├── mobile_snapattend/              # Kode Sumber Aplikasi Flutter SnapAttend v3.2.6
-│   ├── android/app/build.gradle.kts # Package ID: com.um.snapattend
-│   ├── lib/
-│   │   ├── core/                   # Tema Dark Glassmorphism, API Client, Utilitas
-│   │   ├── features/
-│   │   │   ├── attendance/         # Kamera Presensi Kelas, Result Screen, Leaderboard
-│   │   │   ├── auth/               # Layar Login Dosen & Mahasiswa
-│   │   │   ├── classes/            # Manajemen Kelas & Roster Mahasiswa
-│   │   │   ├── dosen/              # Shell Dosen (Beranda, Riwayat, Kelas, Profil)
-│   │   │   ├── mahasiswa/          # Shell Mahasiswa (Beranda, Kalender Riwayat, Profil)
-│   │   │   ├── registration/       # Kamera Sensor HUD X,Y,Z & Auto-Capture Wajah
-│   │   │   └── settings/           # Pengaturan IP Server & Uji Koneksi
-│   │   └── main.dart               # Titik Masuk Utama Aplikasi Flutter
-│   └── pubspec.yaml                # Dependensi Pustaka Mobile Flutter
+├── mobile_snapattend/                   # Kode Sumber Android SnapAttend (com.um.snapattend)
+│   ├── android/app/build.gradle.kts     # Package ID: com.um.snapattend
+│   ├── lib/                             # Antarmuka Dual-Role Dosen & Mahasiswa
+│   └── pubspec.yaml                     # Dependensi Mobile Flutter
 │
-├── docs/                           # Dokumentasi & Aset Grafis Resmi
-│   └── images/
-│       └── snapattend/             # 30 Berkas Tangkapan Layar Resmi (Role Mahasiswa & Dosen)
+├── mobile_absar/                        # Kode Sumber Android ABSAR (com.absar.attendance)
 │
-├── README_ABSAR.md                 # Arsip Dokumentasi Resmi ABSAR (Tersimpan Aman)
-└── README.md                       # Dokumentasi Utama Proyek (Fokus SnapAttend v3.2.6)
+├── releases/                            # Berkas APK Rilis Siap Pasang (Terpisah Jelas)
+│   ├── snapattend/
+│   │   └── SnapAttend-v3.2.6.apk        # APK Resmi SnapAttend v3.2.6
+│   └── absar/
+│       └── ABSAR-Face-Attendance.apk    # APK Resmi ABSAR
+│
+├── scripts/                             # Skrip Otomatisasi .bat Terpisah per Aplikasi
+│   ├── snapattend/
+│   │   ├── BUILD_SNAPATTEND.bat         # Build & Deploy SnapAttend ke HP
+│   │   └── INSTALL_SNAPATTEND.bat       # Pasang Cepat APK SnapAttend via ADB
+│   └── absar/
+│       ├── BUILD_ABSAR.bat              # Build & Deploy ABSAR ke HP
+│       ├── INSTALL_ABSAR.bat            # Pasang Cepat APK ABSAR via ADB
+│       └── LIHAT_DATA_SANTRI.bat        # Buka Dashboard Visual Status Wajah
+│
+├── data/                                # Dataset Roster CSV & Arsip Backup DB
+│   ├── snapattend/                      # anggota_kelompok.csv, team.csv
+│   ├── absar/                           # santri_absar.csv
+│   └── backups/                         # Arsip cadangan database lama
+│
+├── tools/                               # Utilitas Python & Dashboard Visual HTML
+│   ├── lihat_data.py
+│   └── DASHBOARD_SANTRI.html
+│
+└── docs/                                # Seluruh Dokumen, Laporan, PPT & Aset Visual
+    ├── snapattend/                      # Laporan Proyek (DOCX/PDF), PPT, Proposal, & Spec
+    ├── absar/                           # Proposal Lomba ABSAR & arsip screenshot mentah
+    ├── assets/                          # Aset grafis umum (Logo UM)
+    └── images/
+        ├── snapattend/                  # 30 Tangkapan Layar Resmi SnapAttend (README)
+        └── absar/                       # Tangkapan Layar Demo ABSAR
 ```
 
 </details>
